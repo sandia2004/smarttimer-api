@@ -1,6 +1,15 @@
 const express = require('express');
+const cors = require('cors'); // 🌟 1. Importamos el paquete CORS
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+// 🌟 2. Habilitar CORS para que tu Frontend (Live Server u otros) pueda conectarse
+// Usamos '*' en desarrollo para permitir cualquier origen y evitar dolores de cabeza.
+app.use(cors({
+  origin: '*', 
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}));
 
 // Middleware para que Express entienda JSON en el cuerpo de las peticiones (Body Parser)
 app.use(express.json());
@@ -10,11 +19,10 @@ app.get('/', (req, res) => {
   res.json({ mensaje: 'Servidor listo' });
 });
 
-
 let tiempos = [
   { id: 1, hora: '7:30' },
   { id: 2, hora: '7:40' },
-]
+];
 
 let alarmaProgramada = {
   hora: "22:26"
